@@ -348,7 +348,7 @@ const SubtituloVivo: React.FC<{sub: SubtituloEdl; clave: ReadonlySet<number>; op
 				const g = f - (Math.max(t0, aCuadro(p.d)) - t0);
 				const a = resorte(g, 5);
 				return (
-					<span key={p.i} style={{...fuente(voz), fontSize: tam, lineHeight: 1, color: esClave ? op.color_clave : COLORES_VIVO.texto, textShadow: SOMBRA_TEXTO, display: 'inline-block', opacity: g < 0 ? 0 : Math.min(1, entra(g, 2)), transform: `scale(${0.72 + 0.28 * a})`, transformOrigin: '50% 80%'}}>
+					<span key={p.i} style={{...fuente(voz), fontSize: tam, lineHeight: 1, color: esClave ? op.color_clave : COLORES_VIVO.texto, textShadow: SOMBRA_TEXTO, display: 'inline-block', opacity: g < 0 ? 0 : Math.min(1, entra(g + 1, 2)), transform: `scale(${0.72 + 0.28 * a})`, transformOrigin: '50% 80%'}}>
 						{p.t.replace(/[.,;:!?¡¿…]+$/u, '').replace(/^[¡¿]+/u, '')}
 					</span>
 				);

@@ -13,27 +13,27 @@
 	"subtitulos": {
 		"franja": {
 			"y_p10": {
-				"valor": 1495.4,
+				"valor": 1552,
 				"n": 0,
-				"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+				"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 				"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 				"unidad": "px base 1920 (centro de la caja; p10 de cada reel)",
 				"p10": 1481.6,
 				"p90": 1495.9
 			},
 			"y_p50": {
-				"valor": 1498.5,
+				"valor": 1553.5,
 				"n": 0,
-				"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+				"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 				"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 				"unidad": "px base 1920 (centro de la caja; p50 de cada reel)",
 				"p10": 1496.9,
 				"p90": 1499.4
 			},
 			"y_p90": {
-				"valor": 1502.7,
+				"valor": 1555,
 				"n": 0,
-				"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+				"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 				"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 				"unidad": "px base 1920 (centro de la caja; p90 de cada reel)",
 				"p10": 1500.9,
@@ -194,9 +194,9 @@
 			"p90": 503.1
 		},
 		"y_p50": {
-			"valor": 1498.5,
+			"valor": 1553.5,
 			"n": 0,
-			"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+			"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 			"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 			"unidad": "px base 1920 (centro de la caja; p50 de cada reel)",
 			"p10": 1496.9,
@@ -243,27 +243,27 @@
 	},
 	"franja_subtitulos": {
 		"y_p10": {
-			"valor": 1495.4,
+			"valor": 1552,
 			"n": 0,
-			"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+			"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 			"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 			"unidad": "px base 1920 (centro de la caja; p10 de cada reel)",
 			"p10": 1481.6,
 			"p90": 1495.9
 		},
 		"y_p50": {
-			"valor": 1498.5,
+			"valor": 1553.5,
 			"n": 0,
-			"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+			"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 			"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 			"unidad": "px base 1920 (centro de la caja; p50 de cada reel)",
 			"p10": 1496.9,
 			"p90": 1499.4
 		},
 		"y_p90": {
-			"valor": 1502.7,
+			"valor": 1555,
 			"n": 0,
-			"fuente": "supuesto (plantilla genérica: punto de partida, no medido en tus reels / generic template: starting point, not measured on your reels)",
+			"fuente": "ajuste del creador (2026-12-03, reel de la feria ganadera): con el estilo educativo dinámico los subtítulos fijos van más abajo (centro ~1553) para que quepa el recuadro de las animaciones debajo de la barbilla; antes: supuesto de la plantilla genérica",
 			"falta": "sin medir en tus reels: /aprender-estilo lo reemplaza / not measured on your reels: /aprender-estilo replaces it",
 			"unidad": "px base 1920 (centro de la caja; p90 de cada reel)",
 			"p10": 1500.9,

@@ -1,0 +1,132 @@
+{
+	"id": "estilo-educativo-dinamico",
+	"version": 1,
+	"estado": "aprobado",
+	"cuenta": "",
+	"fecha": "2026-11-25",
+	"documento": "estilo/estilos/estilo-educativo-dinamico/perfil.md",
+	"base": "ninguna",
+	"referencia": {
+		"proyecto": "proyectos/2026-12-03-feria-ganadera",
+		"edicion": "edicion-v15.json",
+		"final": "salida/final-v15.mp4",
+		"veredicto": "aprobado por el creador el 2026-12-03 (\"Sí, lo apruebo\"): 20.2 s, 67 palabras (199 palabras/min), 11 titulares (32.7/min), 3 píldoras, 2 recuadros de CODE ART, 36 subtítulos, 12 SFX; −14.1 LUFS, −1.5 dBTP; validar.ts 9 de 9 reglas (4 N/A), qa.ts 5 de 5 checks (2 N/A); n=1 reel"
+	},
+	"velocidad": {
+		"factor": 1.1
+	},
+	"cortes": {
+		"solo_silencios": true,
+		"sin_aires": false,
+		"quitar_repeticiones_y_autocorrecciones": null
+	},
+	"titular": {
+		"por_defecto": null,
+		"referencia": "sin titular fijo: un titular grande por sección (PRIMERO, DOS…) que entra y se va"
+	},
+	"subtitulos": {
+		"min_palabras": 1,
+		"max_palabras": 2,
+		"y": 1024,
+		"mayusculas": false,
+		"mayusculas_nota": "las referencias van en mayúsculas (2 de 3), pero el subtítulo vivo todavía no las aplica (Falta herramienta en perfil.md); el primer reel (2026-12-03) salió en minúsculas",
+		"fuente": "inter",
+		"peso": 800,
+		"color": "#FFFFFF",
+		"color_borde": "#5D625F",
+		"pegados_al_pecho": true,
+		"medido": "y 1017 (ref-1, n=10) y 1030 (ref-3, n=10); palabras p50 2.5 y 1; mayúsculas en 2 de 3 reels"
+	},
+	"tarjetas": {
+		"palabras_min": 1,
+		"palabras_max": 3,
+		"por_minuto": {
+			"valor": 18,
+			"n": 45,
+			"fuente": "overlays.json de ref-1, ref-2 y ref-3 (clases sticker + tarjeta): 18.0, 10.8 y 23.1 por minuto, mediana 18.0"
+		},
+		"con_emoji": false,
+		"prompt_tecleado": null,
+		"literales": true,
+		"forma": "palabra clave grande sin caja: amarillo #FCCF02 con borde oscuro, mayúsculas, con 1–2 palabras blancas chicas arriba; detrás de la persona cuando cruza la cabeza o el cuerpo (titular vivo, detras: true)"
+	},
+	"stickers": {
+		"por_minuto": {
+			"valor": 2,
+			"n": 0,
+			"fuente": "decisión, no medida: el creador dejó stickers, memes y capturas a criterio de Claude (2026-11-25); las referencias no traen stickers"
+		},
+		"sin_repetir_assets": true
+	},
+	"memes": {
+		"por_minuto": {
+			"valor": "máximo 1 por reel",
+			"n": 1,
+			"fuente": "ref-2 trae 1 meme en 56 s; decisión a criterio de Claude (2026-11-25)"
+		},
+		"capturas": "como insert cuando el creador las dé y la frase hable de algo que se puede mostrar (ref-2)"
+	},
+	"sfx": {
+		"solo_fuentes": [],
+		"usar": true,
+		"donde": "en las palabras clave grandes y en los cambios de toma o punch-in; nunca en cada subtítulo",
+		"archivo": "biblioteca/sfx/preferencias.json"
+	},
+	"zona_segura": {
+		"x": [135, 945],
+		"y": [220, 1600],
+		"puede_tapar_cara": false
+	},
+	"demos": {
+		"tema": "oscuro"
+	},
+	"no_va": [
+		"cajas o píldoras de fondo detrás del texto",
+		"rebote o pop al entrar",
+		"un titular fijo todo el video"
+	],
+	"referencias": [
+		{"nombre": "ref-1", "url": "https://www.instagram.com/reel/C-5jGuhu5Er/", "duracion_s": 30.04, "cortes_por_min": 21.97, "toma_mediana_s": 1.52},
+		{"nombre": "ref-2", "url": "https://www.instagram.com/reel/DfsHCP1yr0q/", "duracion_s": 55.73, "cortes_por_min": 21.53, "toma_mediana_s": 2.04},
+		{"nombre": "ref-3", "url": "https://www.instagram.com/reel/DcytwvChDEK/", "duracion_s": 67.57, "cortes_por_min": 15.1, "toma_mediana_s": 3.16}
+	],
+	"exportar_4k": {
+		"si_crudo_4k": false
+	},
+	"direccion": {
+		"sin_borrador_automatico": false,
+		"nota": "Storytelling: gancho de problema o escena en 0–3 s, promesa con número, pasos numerados con titular grande por sección, cierre con el @ en amarillo. Punch-in cada ~2 s si el crudo es una sola toma (escala ×1.25, supuesto)."
+	},
+	"motor": {
+		"version": 1,
+		"velocidad": {
+			"factor": 1.1,
+			"decision": "el creador eligió ×1.1 (2026-11-25); las referencias ya editadas van a ~258 palabras/min (256.9 · 268.7 · 257.8, n=3, whisper de medir-capas.ts)"
+		},
+		"aires": {
+			"hueco_minimo_s": 0.3,
+			"umbral_sobre_piso_db": 24,
+			"quitar_sueltos_s": 0.8,
+			"decision": "el creador eligió cortes suaves (2026-11-25): pausas de más de 0.3 s. 2026-12-03 (reel de la feria): con la voz limpia del todo el piso de ruido baja a ~−80 dB y los roces quedaban como voz, y se colaba un \"ya\" de quien grababa; el creador pidió quitar \"unas pausas muy largas y un error en la grabación\": umbral 24 dB sobre el piso y fuera las voces sueltas de menos de 0.8 s sin palabras (un sonido de 0.67 s al inicio de la toma 3 se quedaba con 0.6)"
+		},
+		"zona": {
+			"subtitulos_y": 1024,
+			"puede_tapar_cara": false,
+			"nota": "subtítulos pegados al pecho: mediana de ref-1 (1017) y ref-3 (1030), base 1920",
+			"nota_cara": "nada tapa boca ni ojos; lo que cruza la cabeza va detrás de la silueta"
+		},
+		"ritmo": {
+			"tarjetas_por_min": 18,
+			"stickers_por_min": 2,
+			"tarjetas_con_emoji": 0,
+			"fuente": "capas de texto grandes: mediana de 3 reels (18.0 · 10.8 · 23.1 por min, n=45); stickers 2/min por decisión (el creador lo dejó a criterio de Claude), no medido"
+		},
+		"decisiones": [
+			{"fecha": "2026-11-25", "tema": "lo que le gusta", "cita": "Me gustan los efectos que hacen, el storytelling usado, las transiciones, los efectos de cámara, los efectos del texto detrás de las personas cuando sea necesario."},
+			{"fecha": "2026-11-25", "tema": "velocidad", "cita": "×1.1 un poco más rápido"},
+			{"fecha": "2026-11-25", "tema": "pausas", "cita": "Suave"},
+			{"fecha": "2026-11-25", "tema": "stickers y memes", "cita": "memes, stockers y capturas que tu consideres"},
+			{"fecha": "2026-11-25", "tema": "sonidos", "cita": "con sonidos y efectos, explicame como agregarlos para que los cargues"}
+		]
+	}
+}

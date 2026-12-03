@@ -297,6 +297,9 @@ describe('base.ts: filtro y cuadros con velocidad', () => {
 		expect(f).not.toMatch(/asetrate|rubberband|adelay/);
 		expect(f).toContain(`[acc]atempo=1.2,apad=whole_len=${cortes[3] * 1600},atrim=end_sample=${cortes[3] * 1600}[ac]`);
 		expect(f.match(/setpts=PTS\/1\.2/g)).toHaveLength(3);
+		// Mezcla los cuadros vecinos en vez de botar uno de cada ~1/(F−1) (con fps=30 el movimiento se veía trabado).
+		expect(f.match(/setpts=PTS\/1\.2,framerate=fps=30,/g)).toHaveLength(3);
+		expect(f).not.toContain('round=near');
 		tramos.forEach((_, i) => expect(f).toContain(`trim=end_frame=${cortes[i + 1] - cortes[i]}[v${i}]`));
 		expect(f).toContain('concat=n=3:v=1:a=0[vc]');
 		expect(f).toContain('concat=n=3:v=0:a=1[acc]');

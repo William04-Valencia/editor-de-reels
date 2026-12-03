@@ -343,7 +343,9 @@ type Original = {
 
 type Inventario = Record<string, unknown>;
 
-function reunirPixabay(dir: string): {originales: Original[]; inventario: Inventario; descartados: {origen: string; motivo: string}[]} {
+function reunirPixabay(dir: string, opcional = false): {originales: Original[]; inventario: Inventario; descartados: {origen: string; motivo: string}[]} {
+	// Sin --pixabay y sin la carpeta por defecto: se omite, igual que los tuyos sin selección (reunirPropios).
+	if (opcional && !existsSync(dir)) return {originales: [], inventario: {carpeta: null, archivos_mp3: 0, distintos_por_audio: 0, identicos: [], nota: `no existe ${dir}: sin SFX de Pixabay`}, descartados: []};
 	if (!existsSync(dir)) {
 		throw fallo('leer los SFX de Pixabay', `no existe ${dir}`, 'revisa la ruta o pásala con --pixabay <carpeta>', 2);
 	}
@@ -487,7 +489,8 @@ function zipKenney(paquete: PaqueteKenney, cache: string, sinRed: boolean): {rut
 }
 
 function extraerDeZip(zip: string, interno: string, destino: string): void {
-	const r = spawnSync('unzip', ['-p', zip, interno], {maxBuffer: 1 << 28});
+	// Windows no trae unzip; su tar (bsdtar) lee zips y saca un archivo a stdout con -O.
+	const r = process.platform === 'win32' ? spawnSync('tar', ['-xOf', zip, interno], {maxBuffer: 1 << 28}) : spawnSync('unzip', ['-p', zip, interno], {maxBuffer: 1 << 28});
 	if (r.error || r.status !== 0 || !r.stdout || r.stdout.length === 0) {
 		throw fallo('extraer un SFX de Kenney', `no encontré ${interno} en ${basename(zip)}`, 'borra el zip de out/f3-sfx/cache/kenney y vuelve a correr', 1, {status: r.status, stderr: r.stderr?.toString()});
 	}
@@ -759,7 +762,7 @@ export function markdownLicencias(cat: Catalogo, sel: SeleccionPropia | null = l
 
 // ───────────────────────────── Programa ─────────────────────────────
 
-type Opciones = {pixabay: string; propios: string | null; cache: string; sinRed: boolean; aprobarPop: string | null; soloRevisar: boolean};
+type Opciones = {pixabay: string; pixabayExplicita: boolean; propios: string | null; cache: string; sinRed: boolean; aprobarPop: string | null; soloRevisar: boolean};
 
 function leerOpciones(argv: string[]): Opciones {
 	const valor = (nombre: string): string | undefined => {
@@ -775,6 +778,7 @@ function leerOpciones(argv: string[]): Opciones {
 	}
 	return {
 		pixabay: resolve(valor('--pixabay') ?? DIR_PIXABAY),
+		pixabayExplicita: valor('--pixabay') !== undefined,
 		propios: valor('--propios') ? resolve(valor('--propios')!) : null,
 		cache: resolve(valor('--cache') ?? DIR_CACHE),
 		sinRed: argv.includes('--sin-red'),
@@ -816,7 +820,7 @@ async function main(): Promise<void> {
 	const avisos: string[] = [];
 	try {
 		console.log('1/6 Pixabay: leo y comparo el audio decodificado…');
-		const pix = reunirPixabay(op.pixabay);
+		const pix = reunirPixabay(op.pixabay, !op.pixabayExplicita);
 		console.log(`    ${pix.inventario.archivos_mp3} mp3, ${pix.inventario.distintos_por_audio} distintos; idénticos: ${(pix.inventario.identicos as string[][]).map((g) => g.join(' = ')).join('; ')}`);
 		console.log('2/6 Kenney: zips en caché o de kenney.nl…');
 		const ken = reunirKenney(op.cache, op.sinRed, tmp);

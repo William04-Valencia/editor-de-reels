@@ -1,5 +1,16 @@
 {
 	"_nota": "terminos: nombres que whisper debe reconocer (marcas, productos, personas). correcciones: \"lo que oye\": \"cómo se escribe\". / terms: names whisper should recognize. corrections: \"what it hears\": \"how it is spelled\".",
-	"terminos": [],
-	"correcciones": {}
+	"_fuentes": "2026-12-03: el creador confirmó la escritura de \"Cremhelado\" (una palabra, aunque el logo del congelador la parte en dos renglones) y \"Distrihelados Sucre\". \"Crocanty\" coincide con el logo de su camioneta.",
+	"terminos": ["Crocanty", "Cremhelado", "Distrihelados Sucre", "Expo Girardot", "Girardot", "Soditas"],
+	"correcciones": {
+		"Crocanti": "Crocanty",
+		"Crocante": "Crocanty",
+		"Cremelado": "Cremhelado",
+		"Cremhelados": "Cremhelado",
+		"Distrilado": "Distrihelados",
+		"Distrihelado": "Distrihelados",
+		"Suditas": "Soditas",
+		"Girardo": "Girardot",
+		"nosotras": "nosotros"
+	}
 }

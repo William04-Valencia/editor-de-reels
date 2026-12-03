@@ -289,12 +289,14 @@ export function construirFiltro(
 			conVideo.push(i);
 		} else {
 			// Video del tramo a F: setpts divide el tiempo entre F (en microsegundos, settb=AVTB, para no perder
-			// precisión); fps=30 (round=near) se queda con el último cuadro que cae en cada cuadro de salida; tpad + trim
-			// lo dejan con exactamente los cuadros que le tocan en la base (cuadrosDeCortes). Un tramo que en la base no
-			// llega a un cuadro (un solo cuadro del crudo a F > 1) se queda sin video; su audio sí suena.
+			// precisión); framerate=30 mezcla los dos cuadros vecinos según el tiempo exacto de cada cuadro de salida
+			// (con fps=30 se botaba 1 de cada ~11 cuadros a ×1.1 y el movimiento se veía trabado: medido el 2026-12-03,
+			// un salto cada 10 cuadros en la base); tpad + trim lo dejan con exactamente los cuadros que le tocan en la
+			// base (cuadrosDeCortes). Un tramo que en la base no llega a un cuadro (un solo cuadro del crudo a F > 1) se
+			// queda sin video; su audio sí suena.
 			const cuadros = cortes[i + 1] - cortes[i];
 			if (cuadros > 0) {
-				partes.push(`${recortar},settb=AVTB,setpts=PTS/${f},fps=${FPS}:round=near,tpad=stop_mode=clone:stop=1,trim=end_frame=${cuadros}[v${i}]`);
+				partes.push(`${recortar},settb=AVTB,setpts=PTS/${f},framerate=fps=${FPS},tpad=stop_mode=clone:stop=1,trim=end_frame=${cuadros}[v${i}]`);
 				conVideo.push(i);
 			} else {
 				partes.push(`${recortar},nullsink`);
